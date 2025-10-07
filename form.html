@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my form</title>
+    <style>
+        /* ==== Contact Form Styling ==== */
+
+#contactForm {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: "Poppins", sans-serif;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s ease;
+  outline: none;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+  border-color: #0078ff;
+  box-shadow: 0 0 0 2px rgba(0, 120, 255, 0.1);
+}
+
+#contactForm textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* ==== Button ==== */
+#contactForm button {
+  width: 100%;
+  padding: 12px;
+  background: #0078ff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#contactForm button:hover {
+  background: #005fd6;
+  transform: translateY(-1px);
+}
+
+/* ==== Status Message ==== */
+#form-status {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 600px) {
+  #contactForm {
+    padding: 25px 20px;
+  }
+}
+/* ==== Header Section ==== */
+
+.contact-header {
+  text-align: center;
+  margin: 40px 0 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.contact-header .site-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0078ff;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.contact-header .site-description {
+  font-size: 1.1rem;
+  color: #444;
+  font-weight: 400;
+}
+
+    </style>
+</head>
+<body>
+    <header class="contact-header">
+  <h1 class="site-title">WitDev</h1>
+  <p class="site-description">Chat with WitDev via Email</p>
+</header>
+
+    <!-- Contact Form -->
+<form id="contactForm">
+  <input type="text" name="from_name" placeholder="Your Full Name" required>
+  <input type="email" name="from_email" placeholder="Your Email Address" required>
+  <input type="tel" name="phone" placeholder="Phone Number (Optional)">
+  <textarea name="message" rows="5" placeholder="Your Message or Inquiry..." required></textarea>
+
+  <button type="submit" class="cta-primary">
+    <i class="bi bi-send-fill"></i> Send Message
+  </button>
+</form>
+
+<p id="form-status"></p>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your public key
+  (function(){
+    emailjs.init("vNc8MXvN5Xl0NLVsy"); // ✅ Replace with your actual public key
+  })();
+
+  // Add form submit listener
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Send the form data
+    emailjs.sendForm("service_r4cj7xg", "template_mn5geej", this)
+      .then(() => {
+        document.getElementById("form-status").textContent = "✅ Message sent successfully!";
+        document.getElementById("form-status").style.color = "green";
+        this.reset();
+      })
+      .catch((error) => {
+        document.getElementById("form-status").textContent = "❌ Failed to send message: " + error.text;
+        document.getElementById("form-status").style.color = "red";
+      });
+  });
+</script>
+
+</body>
+</html>
